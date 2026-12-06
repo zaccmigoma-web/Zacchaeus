@@ -1,0 +1,741 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Zacchaeus Okoth helps people and businesses grow through AI, digital marketing, and entrepreneurship.">
+  <meta name="theme-color" content="#101a2b">
+  <title>Zacchaeus Okoth | Digital Growth &amp; AI</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #172235;
+      --muted: #59677a;
+      --navy: #101a2b;
+      --navy-soft: #1b2940;
+      --lime: #c9f36a;
+      --paper: #f7f8f4;
+      --white: #fff;
+      --line: #e3e7df;
+      --radius: 22px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    a { color: inherit; }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+    .topbar {
+      position: absolute;
+      z-index: 1;
+      inset: 0 0 auto;
+      color: var(--white);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 82px;
+      gap: 24px;
+    }
+    .brand {
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 750;
+      letter-spacing: -.03em;
+    }
+    .brand span { color: var(--lime); }
+    .nav-links { display: flex; align-items: center; gap: 28px; }
+    .nav-links a {
+      color: #d3dae5;
+      font-size: .92rem;
+      text-decoration: none;
+    }
+    .nav-links a:hover { color: var(--lime); }
+    .nav-cta {
+      border: 1px solid #536078;
+      border-radius: 999px;
+      padding: 9px 16px;
+    }
+    .hero {
+      position: relative;
+      overflow: hidden;
+      min-height: 640px;
+      display: flex;
+      align-items: center;
+      padding: 130px 0 84px;
+      color: var(--white);
+      background:
+        radial-gradient(ellipse at 82% 45%, rgba(201, 243, 106, .14), transparent 35%),
+        linear-gradient(125deg, var(--navy), #17243a 68%, #21334b);
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 430px;
+      height: 430px;
+      right: max(4%, calc((100vw - 1120px) / 2));
+      top: 150px;
+      border: 1px solid rgba(201, 243, 106, .25);
+      border-radius: 50%;
+      box-shadow: 0 0 0 42px rgba(201, 243, 106, .035), 0 0 0 84px rgba(201, 243, 106, .025);
+      pointer-events: none;
+    }
+    .hero-layout {
+      position: relative;
+      z-index: 0;
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(260px, .75fr);
+      align-items: center;
+      gap: 42px;
+    }
+    .hero-content { max-width: 720px; }
+    .hero-portrait {
+      justify-self: end;
+      width: min(100%, 350px);
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.25);
+      border-radius: 180px 180px 28px 28px;
+      background: #d3c4b1;
+      box-shadow: 0 24px 70px rgba(0,0,0,.24);
+    }
+    .hero-portrait img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 18%;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 18px;
+      color: var(--lime);
+      font-size: .78rem;
+      font-weight: 750;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 26px;
+      height: 1px;
+      background: currentColor;
+    }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 {
+      max-width: 720px;
+      margin-bottom: 20px;
+      font-size: clamp(2.8rem, 6vw, 5.2rem);
+      letter-spacing: -.065em;
+      line-height: 1.02;
+    }
+    h1 span { color: var(--lime); }
+    .hero-copy {
+      max-width: 620px;
+      margin-bottom: 30px;
+      color: #d0d8e3;
+      font-size: clamp(1.02rem, 1.8vw, 1.18rem);
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 20px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform .18s ease, background .18s ease;
+    }
+    .button:hover { transform: translateY(-2px); }
+    .button-primary { background: var(--lime); color: var(--navy); }
+    .button-primary:hover { background: #d7fb8b; }
+    .button-quiet { border-color: #536078; color: var(--white); }
+    .button-quiet:hover { background: rgba(255,255,255,.08); }
+    .hero-note { margin: 24px 0 0; color: #9eacbf; font-size: .85rem; }
+
+    section { padding: 92px 0; }
+    .section-heading { max-width: 660px; margin-bottom: 38px; }
+    .section-label {
+      margin-bottom: 10px;
+      color: #557b16;
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+    h2 {
+      margin-bottom: 12px;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      letter-spacing: -.05em;
+      line-height: 1.08;
+    }
+    .section-intro { margin-bottom: 0; color: var(--muted); font-size: 1.05rem; }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 58px;
+      align-items: center;
+    }
+    .about-copy p { color: var(--muted); }
+    .about-copy p:last-child { margin-bottom: 0; }
+    .about-photo-card {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--white);
+      box-shadow: 0 16px 50px rgba(23, 34, 53, .05);
+    }
+    .about-photo-card img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+    .about-photo-card figcaption { padding: 14px 18px; color: var(--muted); font-size: .9rem; }
+
+    .impact { background: #edf1e8; }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+    .stat {
+      min-height: 156px;
+      padding: 24px;
+      border: 1px solid #dfe5d6;
+      border-radius: 18px;
+      background: rgba(255,255,255,.65);
+    }
+    .stat strong {
+      display: block;
+      margin-bottom: 8px;
+      color: #35550c;
+      font-size: clamp(2rem, 4vw, 3rem);
+      letter-spacing: -.06em;
+      line-height: 1;
+    }
+    .stat span { color: var(--muted); font-size: .92rem; }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .service-card {
+      padding: 26px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--white);
+    }
+    .service-number {
+      display: inline-grid;
+      width: 38px;
+      height: 38px;
+      margin-bottom: 22px;
+      place-items: center;
+      border-radius: 12px;
+      background: #edf5dc;
+      color: #496d14;
+      font-size: .83rem;
+      font-weight: 800;
+    }
+    .service-card h3 { margin-bottom: 8px; font-size: 1.12rem; }
+    .service-card p { margin-bottom: 0; color: var(--muted); font-size: .94rem; }
+    .products { background: var(--navy); color: var(--white); }
+    .products .section-label { color: var(--lime); }
+    .products .section-intro { color: #b7c2d0; }
+    .product-list { display: flex; flex-wrap: wrap; gap: 10px; }
+    .product-chip {
+      padding: 11px 16px;
+      border: 1px solid #40506a;
+      border-radius: 999px;
+      color: #e2e8ef;
+      font-size: .94rem;
+    }
+    .product-note { margin: 22px 0 0; color: #a7b3c2; font-size: .84rem; }
+    .team-image {
+      display: block;
+      width: min(100%, 520px);
+      max-height: 330px;
+      margin-top: 26px;
+      border: 1px solid #40506a;
+      border-radius: 18px;
+      object-fit: cover;
+    }
+    .product-gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 30px;
+    }
+    .product-gallery figure {
+      overflow: hidden;
+      margin: 0;
+      border-radius: 16px;
+      background: var(--white);
+      color: var(--ink);
+    }
+    .product-gallery img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 1;
+      padding: 12px;
+      object-fit: contain;
+    }
+    .product-gallery figcaption {
+      padding: 14px 14px 6px;
+      font-size: .88rem;
+      font-weight: 650;
+    }
+    .product-details {
+      margin: 0;
+      padding: 0 14px 16px;
+      color: var(--muted);
+      font-size: .82rem;
+      line-height: 1.5;
+    }
+    .gallery-heading { margin: 34px 0 14px; font-size: 1.2rem; }
+    .health-notes { background: #edf1e8; }
+    .health-notes .section-label { color: #557b16; }
+    .health-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    .health-card {
+      padding: 26px;
+      border: 1px solid #dfe5d6;
+      border-radius: 18px;
+      background: var(--white);
+    }
+    .health-card h3 { margin-bottom: 10px; font-size: 1.1rem; }
+    .health-card p { margin-bottom: 0; color: var(--muted); font-size: .94rem; }
+    .health-sources { margin-top: 24px; color: var(--muted); font-size: .9rem; }
+    .health-sources a { color: #35550c; }
+    .experience-grid {
+      display: grid;
+      grid-template-columns: .8fr 1.2fr;
+      gap: 52px;
+    }
+    .community-gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 42px;
+    }
+    .community-gallery figure {
+      overflow: hidden;
+      margin: 0;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--white);
+    }
+    .community-gallery img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+    .community-gallery figcaption { padding: 12px 15px; color: var(--muted); font-size: .88rem; }
+    .experience-card {
+      padding: 26px;
+      border-left: 3px solid #9dc844;
+      border-radius: 0 16px 16px 0;
+      background: #edf1e8;
+    }
+    .experience-card h3 { margin-bottom: 7px; }
+    .experience-card p { margin-bottom: 0; color: var(--muted); }
+    .experience-list { display: grid; gap: 18px; }
+    .experience-item { display: grid; grid-template-columns: 18px 1fr; gap: 13px; }
+    .experience-item::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      margin-top: 8px;
+      border-radius: 50%;
+      background: #7ca62e;
+      box-shadow: 0 0 0 5px #edf5dc;
+    }
+    .experience-item p { margin: 0; color: var(--muted); }
+    .contact {
+      padding: 78px 0;
+      background: linear-gradient(115deg, #dff3b9, #eff4e8 70%);
+    }
+    .contact-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+    }
+    .contact h2 { max-width: 650px; margin-bottom: 9px; }
+    .contact p { margin-bottom: 0; color: #526044; }
+    .contact .button-primary { background: var(--navy); color: var(--white); }
+    .contact .button-primary:hover { background: #263650; }
+    footer { padding: 24px 0; background: var(--navy); color: #aeb9c7; font-size: .85rem; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 20px; }
+    footer a { color: var(--lime); text-decoration: none; }
+    :focus-visible { outline: 3px solid #85b72f; outline-offset: 4px; }
+
+    @media (max-width: 800px) {
+      .hero { min-height: 610px; }
+      .hero::after { right: -210px; opacity: .7; }
+      .nav-links { gap: 14px; }
+      .nav-links a:not(.nav-cta) { display: none; }
+      .hero-layout { grid-template-columns: 1fr; gap: 30px; }
+      .hero-portrait { justify-self: start; width: min(260px, 70vw); aspect-ratio: 1; border-radius: 50%; }
+      .about-grid, .experience-grid { grid-template-columns: 1fr; gap: 28px; }
+      .health-grid { grid-template-columns: 1fr; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .community-gallery { grid-template-columns: repeat(2, 1fr); }
+      .product-gallery { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 520px) {
+      .wrap { width: min(100% - 32px, 1120px); }
+      .nav { min-height: 70px; }
+      .nav-cta { padding: 8px 12px; font-size: .84rem; }
+      .hero { min-height: 590px; padding: 115px 0 70px; }
+      section { padding: 68px 0; }
+      .stats, .services-grid { grid-template-columns: 1fr; }
+      .stat { min-height: auto; }
+      .contact-inner, .footer-inner { align-items: flex-start; flex-direction: column; }
+      .community-gallery { grid-template-columns: 1fr; }
+      .product-gallery { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav wrap" aria-label="Main navigation">
+      <a class="brand" href="#home">Zacchaeus<span>.</span></a>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#experience">Experience</a>
+        <a class="nav-cta" href="#contact">Let’s connect</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="wrap hero-layout">
+        <div class="hero-content">
+          <p class="eyebrow">Digital growth · AI · Community</p>
+          <h1>Helping people grow with <span>digital skills</span> and opportunity.</h1>
+          <p class="hero-copy">
+            I’m Zacchaeus Okoth, a network marketing professional, AI trainer, digital marketing expert,
+            and community development practitioner based in Kenya.
+          </p>
+          <div class="actions">
+            <a class="button button-primary" href="https://wa.me/254723901102" target="_blank" rel="noopener noreferrer">Chat with me on WhatsApp</a>
+            <a class="button button-quiet" href="#services">Explore what I do</a>
+          </div>
+          <p class="hero-note">Practical skills and strategies for individuals, teams, and businesses.</p>
+        </div>
+        <div class="hero-portrait">
+          <img src="images/zacchaeus-portrait.png" alt="Zacchaeus Okoth wearing a red suit" fetchpriority="high">
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap about-grid">
+        <div class="about-copy">
+          <p class="section-label">A little about me</p>
+          <h2>Turning technology into practical progress.</h2>
+          <p>
+            I help individuals and businesses grow through digital marketing, AI tools, social media
+            strategies, and network marketing opportunities. My work brings together hands-on digital
+            skills and a commitment to community development.
+          </p>
+          <p>
+            My goal is to help people develop digital skills, grow their businesses, and create new
+            income opportunities through technology and entrepreneurship.
+          </p>
+        </div>
+        <figure class="about-photo-card">
+          <img src="images/zacchaeus-event.png" alt="Zacchaeus at a professional gathering" loading="lazy">
+          <figcaption>Connecting with people at a professional gathering.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="impact" aria-labelledby="impact-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="section-label">My work in numbers</p>
+          <h2 id="impact-title">Experience built around helping others move forward.</h2>
+        </div>
+        <div class="stats">
+          <div class="stat"><strong>50+</strong><span>clients supported in digital marketing and professional branding</span></div>
+          <div class="stat"><strong>300+</strong><span>LinkedIn profiles optimized</span></div>
+          <div class="stat"><strong>100+</strong><span>professionals trained in AI and digital skills</span></div>
+          <div class="stat"><strong>1,000+</strong><span>potential network marketing leads prospected</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="section-label">How I can help</p>
+          <h2>Digital services made for real-world growth.</h2>
+          <p class="section-intro">From learning new tools to reaching the right audience, let’s find a practical next step for your goals.</p>
+        </div>
+        <div class="services-grid">
+          <article class="service-card">
+            <span class="service-number">01</span>
+            <h3>AI &amp; digital skills training</h3>
+            <p>Build confidence using AI tools and digital skills in your work or business.</p>
+          </article>
+          <article class="service-card">
+            <span class="service-number">02</span>
+            <h3>Social media marketing</h3>
+            <p>Plan social content and marketing strategies to connect with your audience.</p>
+          </article>
+          <article class="service-card">
+            <span class="service-number">03</span>
+            <h3>LinkedIn &amp; professional branding</h3>
+            <p>Improve your LinkedIn profile and present your experience with clarity.</p>
+          </article>
+          <article class="service-card">
+            <span class="service-number">04</span>
+            <h3>Lead generation &amp; prospecting</h3>
+            <p>Develop thoughtful ways to find and engage potential customers and partners.</p>
+          </article>
+          <article class="service-card">
+            <span class="service-number">05</span>
+            <h3>Content &amp; email marketing</h3>
+            <p>Create useful content, email campaigns, and ghostwritten materials.</p>
+          </article>
+          <article class="service-card">
+            <span class="service-number">06</span>
+            <h3>Business growth coaching</h3>
+            <p>Get support with digital strategy, paid campaigns, and business development.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="products" id="products">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="section-label">Network marketing</p>
+          <h2>Explore the products I work with.</h2>
+          <p class="section-intro">I can share information about the AIM Global product range and related opportunities.</p>
+        </div>
+        <div class="product-list" aria-label="Products">
+          <span class="product-chip">AIM Global wellness &amp; nutritional products</span>
+          <span class="product-chip">Burn Slim</span>
+          <span class="product-chip">C24/7</span>
+          <span class="product-chip">i-GLOW</span>
+          <span class="product-chip">C-Supreme</span>
+          <span class="product-chip">D-Supreme</span>
+          <span class="product-chip">KEOPI</span>
+        </div>
+        <img class="team-image" src="images/team-building.jpg" alt="Illustration about building a network marketing team" loading="lazy">
+        <h3 class="gallery-heading">Product photos</h3>
+        <p class="product-note">Details below summarize the 2022 presentation, not current product labels or independent clinical trials. Ingredient lists do not establish that a product prevents or treats disease.</p>
+        <div class="product-gallery" aria-label="Product photos">
+          <figure>
+            <img src="images/products/c24-7.png" alt="C24/7 product packaging" loading="lazy">
+            <figcaption>C24/7</figcaption>
+            <p class="product-details">The presentation lists a blend of vitamins and minerals, fruit and vegetable blends, greens, amino acids, mushrooms, enzymes and fatty acids. Check the current label for ingredients and amounts.</p>
+          </figure>
+          <figure>
+            <img src="images/products/complete.png" alt="Complete product packaging" loading="lazy">
+            <figcaption>Complete</figcaption>
+            <p class="product-details">The presentation describes a multi-ingredient blend with vitamins and minerals, fruit and vegetable blends, greens, amino acids, mushrooms, enzymes and fatty acids. Confirm details against the current label.</p>
+          </figure>
+          <figure>
+            <img src="images/products/kiddi-24-7.png" alt="Kiddi 24/7 product packaging" loading="lazy">
+            <figcaption>Kiddi 24/7</figcaption>
+            <p class="product-details">The presentation lists vitamins A, C, D3 and E, B vitamins, iodine, zinc, and fruit and vegetable blends. Follow the current age-specific label and ask a child-health professional before use.</p>
+          </figure>
+          <figure>
+            <img src="images/products/c-supreme.png" alt="C-Supreme product packaging" loading="lazy">
+            <figcaption>C-Supreme</figcaption>
+            <p class="product-details">The supplied package identifies 500 mg of vitamin C (ascorbic acid). Its general nutritional role is described in the evidence section below; this does not establish a special effect of the brand.</p>
+          </figure>
+          <figure>
+            <img src="images/products/angel-e.png" alt="Angel-E product packaging" loading="lazy">
+            <figcaption>Angel-E</figcaption>
+            <p class="product-details">The presentation discusses a botanical and skin-oriented formula, but does not provide a complete current ingredient panel or amounts. Specific skin, hormone, or menopause benefits are not verified here.</p>
+          </figure>
+          <figure>
+            <img src="images/products/vida-maxx.png" alt="Vida Maxx product packaging" loading="lazy">
+            <figcaption>Vida Maxx</figcaption>
+            <p class="product-details">The presentation makes circulation-related statements but does not provide enough current formula or product-specific evidence to substantiate them. Check the latest label.</p>
+          </figure>
+          <figure>
+            <img src="images/products/liven-flavors.png" alt="Liven coffee varieties" loading="lazy">
+            <figcaption>Liven coffee varieties</figcaption>
+            <p class="product-details">The presentation shows several flavors. It does not specify their caffeine amounts; check the current package if caffeine intake matters to you.</p>
+          </figure>
+          <figure>
+            <img src="images/products/liven-coffee.png" alt="Liven coffee product packaging" loading="lazy">
+            <figcaption>Liven coffee</figcaption>
+            <p class="product-details">The presentation describes Arabica coffee with added blends, but gives no verified amounts. Claims about changing body pH or preventing disease are not included.</p>
+          </figure>
+          <figure>
+            <img src="images/products/burn-slim.jpg" alt="Burn Slim product packaging" loading="lazy">
+            <figcaption>Burn Slim</figcaption>
+            <p class="product-details">The presentation lists Garcinia cambogia, green tea extract, conjugated linoleic acid, L-carnitine and white kidney bean extract. Its weight-loss and appetite claims are not verified and are not promised here.</p>
+          </figure>
+          <figure>
+            <img src="images/products/liven-burn.png" alt="Liven Burn product packaging" loading="lazy">
+            <figcaption>Liven Burn</figcaption>
+            <p class="product-details">The presentation gives the product name but no complete ingredient panel or product-specific evidence. Check the current package for its formula and caffeine content.</p>
+          </figure>
+          <figure>
+            <img src="images/products/careleaf.png" alt="CareLeaf product packaging" loading="lazy">
+            <figcaption>CareLeaf</figcaption>
+            <p class="product-details">The presentation lists topical ingredients including turmeric, St John’s wort, capsaicin and vitamin E. The advertised pain or disease-treatment effects are not independently verified here.</p>
+          </figure>
+          <figure>
+            <img src="images/products/barley-glow.jpg" alt="Barley Glow product and prepared drink" loading="lazy">
+            <figcaption>Barley Glow</figcaption>
+            <p class="product-details">The supplied image mentions green barley and collagen peptides, but does not show full amounts or a complete label. Product-specific benefits cannot be confirmed from the image alone.</p>
+          </figure>
+        </div>
+        <p class="product-note">Product images are for identification only. Refer to current official labels for ingredients, uses, and suitability; no health outcomes are implied.</p>
+      </div>
+    </section>
+
+    <section class="health-notes" id="product-information">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="section-label">Evidence &amp; product information</p>
+          <h2>Understand what the labels can—and can’t—tell you.</h2>
+          <p class="section-intro">Nutrient roles are not the same as proof that a particular product prevents or treats an illness.</p>
+        </div>
+        <div class="health-grid">
+          <article class="health-card">
+            <h3>C-Supreme: Vitamin C</h3>
+            <p>
+              The supplied product image identifies C-Supreme as 500 mg of ascorbic acid (vitamin C).
+              Vitamin C helps protect cells and supports healthy skin, blood vessels, bones and cartilage,
+              as well as wound healing. These are general roles of vitamin C—not proof that this product
+              prevents illness or benefits everyone.
+            </p>
+          </article>
+          <article class="health-card">
+            <h3>Other products: check the full label</h3>
+            <p>
+              The presentation does not provide complete current labels and amounts for i-GLOW, D-Supreme,
+              KEOPI, and several pictured products. Formulas can change, and an ingredient list alone does
+              not verify a claimed benefit. Check the current local label for ingredients, amounts, age
+              guidance and warnings.
+            </p>
+          </article>
+          <article class="health-card">
+            <h3>When supplements may be useful</h3>
+            <p>
+              A supplement may help someone meet a nutrient need in some circumstances. The evidence varies
+              by ingredient and product, and a supplement is not a replacement for a varied diet or
+              prescribed medical care.
+            </p>
+          </article>
+          <article class="health-card">
+            <h3>Use them thoughtfully</h3>
+            <p>
+              Supplements can interact with medicines or be unsuitable for some health conditions.
+              Ask a doctor or pharmacist before use—especially for children, during pregnancy or
+              breastfeeding, or when taking medication.
+            </p>
+          </article>
+        </div>
+        <p class="health-sources">
+          Sources:
+          <a href="https://www.nhs.uk/conditions/vitamins-and-minerals/vitamin-c/" target="_blank" rel="noopener noreferrer">NHS: Vitamin C</a>;
+          <a href="https://www.nccih.nih.gov/health/using-dietary-supplements-wisely" target="_blank" rel="noopener noreferrer">NIH NCCIH: Using Dietary Supplements Wisely</a>;
+          <a href="https://www.fda.gov/food/dietary-supplements/information-consumers-using-dietary-supplements" target="_blank" rel="noopener noreferrer">FDA: Consumer Information on Dietary Supplements</a>.
+        </p>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="wrap experience-grid">
+        <div>
+          <p class="section-label">Community &amp; experience</p>
+          <h2>Digital growth with a community focus.</h2>
+          <div class="experience-card">
+            <h3>Maria Rosana Community Centre CBO</h3>
+            <p>Served as Finance Officer and Program Officer.</p>
+          </div>
+        </div>
+        <div class="experience-list">
+          <div class="experience-item"><p>Supported community development projects, including fundraising, budgeting, financial management, and reporting.</p></div>
+          <div class="experience-item"><p>Worked with individuals and organizations on digital marketing and professional branding.</p></div>
+          <div class="experience-item"><p>Trained professionals in AI and digital skills, and helped people explore technology-enabled business opportunities.</p></div>
+        </div>
+      </div>
+      <div class="wrap">
+        <h3 class="gallery-heading">Community, training &amp; work photos</h3>
+      </div>
+      <div class="wrap community-gallery" aria-label="Community, training, and professional photos">
+        <figure><img src="images/events/community-team.jpg" alt="A group gathered outside a community building" loading="lazy"><figcaption>Community gathering.</figcaption></figure>
+        <figure><img src="images/events/team-meeting.jpg" alt="A small group meeting around a table" loading="lazy"><figcaption>Team meeting.</figcaption></figure>
+        <figure><img src="images/events/professional-team.jpg" alt="Four colleagues dressed for a professional event" loading="lazy"><figcaption>Professional event.</figcaption></figure>
+        <figure><img src="images/events/digital-planning.jpg" alt="Laptop and notes on a planning desk" loading="lazy"><figcaption>Digital planning session.</figcaption></figure>
+        <figure><img src="images/events/mentoring-session.jpg" alt="Participants gathered for a group discussion" loading="lazy"><figcaption>Group discussion.</figcaption></figure>
+        <figure><img src="images/events/speaker.jpg" alt="Zacchaeus speaking into a microphone" loading="lazy"><figcaption>Speaking at an event.</figcaption></figure>
+        <figure><img src="images/events/zacchaeus-outdoors.jpg" alt="Zacchaeus seated outdoors" loading="lazy"><figcaption>Outdoors in Kenya.</figcaption></figure>
+        <figure><img src="images/events/zacchaeus-garden.jpg" alt="Zacchaeus standing in a garden" loading="lazy"><figcaption>Time outdoors.</figcaption></figure>
+        <figure><img src="images/events/community-outing.jpg" alt="A group on a community outing" loading="lazy"><figcaption>Community outing.</figcaption></figure>
+        <figure><img src="images/events/community-group.jpg" alt="A large group gathered outdoors" loading="lazy"><figcaption>Community group.</figcaption></figure>
+        <figure><img src="images/events/community-celebration.jpg" alt="People celebrating together outdoors" loading="lazy"><figcaption>Community celebration.</figcaption></figure>
+        <figure><img src="images/events/zacchaeus-at-event.jpg" alt="Zacchaeus at a professional gathering" loading="lazy"><figcaption>At a professional gathering.</figcaption></figure>
+        <figure><img src="images/events/zacchaeus-meeting.jpg" alt="Zacchaeus seated at a meeting" loading="lazy"><figcaption>At a meeting.</figcaption></figure>
+        <figure><img src="images/events/zacchaeus-profile-art.jpg" alt="Profile artwork featuring Zacchaeus Okoth" loading="lazy"><figcaption>Profile artwork.</figcaption></figure>
+        <figure>
+          <img src="images/community-event.jpg" alt="Zacchaeus and participants at a community event" loading="lazy">
+          <figcaption>A community gathering.</figcaption>
+        </figure>
+        <figure>
+          <img src="images/community-speaking.jpg" alt="Zacchaeus speaking at a group gathering" loading="lazy">
+          <figcaption>Sharing at a group session.</figcaption>
+        </figure>
+        <figure>
+          <img src="images/community-group.jpg" alt="Participants gathered for a group photo" loading="lazy">
+          <figcaption>Community members together.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="wrap contact-inner">
+        <div>
+          <p class="section-label">Let’s talk</p>
+          <h2>Have a goal you’re ready to work on?</h2>
+          <p>Message me on WhatsApp and tell me what you’d like to grow.</p>
+        </div>
+        <a class="button button-primary" href="https://wa.me/254723901102" target="_blank" rel="noopener noreferrer">Start a WhatsApp chat <span aria-hidden="true">&nbsp;↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>© <span id="year">2026</span> Zacchaeus Okoth</span>
+      <a href="#home">Back to top ↑</a>
+    </div>
+  </footer>
+</body>
+</html>
